@@ -1,0 +1,1279 @@
+{
+  "spec_version": 2,
+  "spec_revision": 24,
+  "package_version": "2.24.2",
+  "version": 2,
+  "title": "FinTech & E-Commerce Executive Dashboard",
+  "tabs": [
+    {
+      "tab_id": "tab-0",
+      "title": "",
+      "tiles": [
+        {
+          "tile_id": "chart-34be5e52399c",
+          "title": "Revenue vs. Net Profit by City",
+          "type": "chart",
+          "spec": {
+            "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+            "data": {
+              "name": "values"
+            },
+            "title": "",
+            "usermeta": {
+              "snowflake": {
+                "chartConfig": {
+                  "dataLabels": {
+                    "enabled": true
+                  },
+                  "format": {
+                    "abbreviateNumbers": true
+                  }
+                },
+                "chartType": "grouped-bar"
+              }
+            },
+            "layer": [
+              {
+                "mark": {
+                  "type": "bar",
+                  "invalid": null
+                },
+                "encoding": {
+                  "x": {
+                    "field": "CITY",
+                    "type": "nominal"
+                  },
+                  "y": {
+                    "field": "bfd0160a-ac68-4d2d-8edf-4a979a9f397f",
+                    "type": "quantitative",
+                    "title": "",
+                    "axis": {
+                      "labelExpr": "abs(datum.value) >= 1000 ? format(datum.value, '.3~s') : format(datum.value, '')"
+                    },
+                    "stack": false
+                  },
+                  "tooltip": [
+                    {
+                      "field": "CITY"
+                    },
+                    {
+                      "field": "2c581d63-0daa-414c-b71c-d3b88d572232",
+                      "title": "Series"
+                    },
+                    {
+                      "field": "bfd0160a-ac68-4d2d-8edf-4a979a9f397f",
+                      "title": "Value"
+                    }
+                  ],
+                  "color": {
+                    "field": "2c581d63-0daa-414c-b71c-d3b88d572232",
+                    "type": "nominal",
+                    "title": "Series",
+                    "sort": [
+                      "REVENUE",
+                      "PROFIT"
+                    ]
+                  },
+                  "xOffset": {
+                    "field": "2c581d63-0daa-414c-b71c-d3b88d572232",
+                    "type": "nominal",
+                    "title": "Series",
+                    "sort": [
+                      "REVENUE",
+                      "PROFIT"
+                    ]
+                  }
+                },
+                "transform": [
+                  {
+                    "fold": [
+                      "REVENUE",
+                      "PROFIT"
+                    ],
+                    "as": [
+                      "2c581d63-0daa-414c-b71c-d3b88d572232",
+                      "bfd0160a-ac68-4d2d-8edf-4a979a9f397f"
+                    ]
+                  }
+                ]
+              },
+              {
+                "mark": {
+                  "type": "text",
+                  "dy": -8,
+                  "clip": false
+                },
+                "encoding": {
+                  "x": {
+                    "field": "CITY",
+                    "type": "nominal"
+                  },
+                  "y": {
+                    "field": "bfd0160a-ac68-4d2d-8edf-4a979a9f397f",
+                    "type": "quantitative",
+                    "title": "",
+                    "axis": {
+                      "labelExpr": "abs(datum.value) >= 1000 ? format(datum.value, '.3~s') : format(datum.value, '')"
+                    }
+                  },
+                  "color": {
+                    "field": "2c581d63-0daa-414c-b71c-d3b88d572232",
+                    "type": "nominal",
+                    "sort": [
+                      "REVENUE",
+                      "PROFIT"
+                    ]
+                  },
+                  "xOffset": {
+                    "field": "2c581d63-0daa-414c-b71c-d3b88d572232",
+                    "type": "nominal",
+                    "sort": [
+                      "REVENUE",
+                      "PROFIT"
+                    ]
+                  },
+                  "text": {
+                    "field": "bfd0160a-ac68-4d2d-8edf-4a979a9f397f",
+                    "format": ".3~s"
+                  }
+                },
+                "transform": [
+                  {
+                    "fold": [
+                      "REVENUE",
+                      "PROFIT"
+                    ],
+                    "as": [
+                      "2c581d63-0daa-414c-b71c-d3b88d572232",
+                      "bfd0160a-ac68-4d2d-8edf-4a979a9f397f"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "datasources": [
+            "ds-chart-34be5e52399c"
+          ]
+        },
+        {
+          "tile_id": "chart-38714a159aa0",
+          "title": "Revenue Share by Payment Method",
+          "type": "chart",
+          "spec": {
+            "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+            "data": {
+              "name": "values"
+            },
+            "title": "",
+            "usermeta": {
+              "snowflake": {
+                "chartConfig": {
+                  "dataLabels": {
+                    "enabled": true
+                  },
+                  "format": {
+                    "abbreviateNumbers": true
+                  }
+                },
+                "chartType": "arc"
+              }
+            },
+            "layer": [
+              {
+                "mark": {
+                  "type": "arc",
+                  "innerRadius": {
+                    "expr": "min(width, height) / 2 * 0.2"
+                  }
+                },
+                "encoding": {
+                  "color": {
+                    "field": "PAYMENT_METHOD",
+                    "type": "nominal"
+                  },
+                  "theta": {
+                    "field": "TOTAL_AMOUNT",
+                    "type": "quantitative",
+                    "axis": {
+                      "labelExpr": "abs(datum.value) >= 1000 ? format(datum.value, '.3~s') : format(datum.value, '')"
+                    }
+                  },
+                  "tooltip": [
+                    {
+                      "field": "PAYMENT_METHOD"
+                    },
+                    {
+                      "field": "TOTAL_AMOUNT"
+                    }
+                  ]
+                },
+                "transform": [
+                  {
+                    "joinaggregate": [
+                      {
+                        "op": "sum",
+                        "as": "__pieCategoryTotal",
+                        "field": "TOTAL_AMOUNT"
+                      }
+                    ],
+                    "groupby": [
+                      "PAYMENT_METHOD"
+                    ]
+                  },
+                  {
+                    "window": [
+                      {
+                        "op": "dense_rank",
+                        "as": "__pieCategoryRank"
+                      }
+                    ],
+                    "sort": [
+                      {
+                        "field": "__pieCategoryTotal",
+                        "order": "descending"
+                      },
+                      {
+                        "field": "PAYMENT_METHOD",
+                        "order": "ascending"
+                      }
+                    ]
+                  },
+                  {
+                    "calculate": "datum.__pieCategoryRank <= 20 ? datum[\"PAYMENT_METHOD\"] : \"Other\"",
+                    "as": "PAYMENT_METHOD"
+                  }
+                ]
+              },
+              {
+                "mark": {
+                  "type": "rule",
+                  "clip": false
+                },
+                "encoding": {
+                  "opacity": {
+                    "condition": {
+                      "test": "datum[\"__percent\"] < 0.01",
+                      "value": 0
+                    },
+                    "value": 1
+                  },
+                  "x": {
+                    "field": "__pieLabelX1",
+                    "type": "quantitative",
+                    "scale": null
+                  },
+                  "y": {
+                    "field": "__pieLabelY1",
+                    "type": "quantitative",
+                    "scale": null
+                  },
+                  "x2": {
+                    "field": "__pieLabelRuleX2"
+                  },
+                  "y2": {
+                    "field": "__pieLabelRuleY2"
+                  }
+                },
+                "transform": [
+                  {
+                    "joinaggregate": [
+                      {
+                        "op": "sum",
+                        "as": "__pieCategoryTotal",
+                        "field": "TOTAL_AMOUNT"
+                      }
+                    ],
+                    "groupby": [
+                      "PAYMENT_METHOD"
+                    ]
+                  },
+                  {
+                    "window": [
+                      {
+                        "op": "dense_rank",
+                        "as": "__pieCategoryRank"
+                      }
+                    ],
+                    "sort": [
+                      {
+                        "field": "__pieCategoryTotal",
+                        "order": "descending"
+                      },
+                      {
+                        "field": "PAYMENT_METHOD",
+                        "order": "ascending"
+                      }
+                    ]
+                  },
+                  {
+                    "calculate": "datum.__pieCategoryRank <= 20 ? datum[\"PAYMENT_METHOD\"] : \"Other\"",
+                    "as": "PAYMENT_METHOD"
+                  },
+                  {
+                    "aggregate": [
+                      {
+                        "op": "sum",
+                        "field": "TOTAL_AMOUNT",
+                        "as": "__pieLabelValue"
+                      }
+                    ],
+                    "groupby": [
+                      "PAYMENT_METHOD"
+                    ]
+                  },
+                  {
+                    "stack": "__pieLabelValue",
+                    "groupby": [],
+                    "as": [
+                      "__pieLabelStart",
+                      "__pieLabelEnd"
+                    ],
+                    "sort": [
+                      {
+                        "field": "PAYMENT_METHOD",
+                        "order": "ascending"
+                      }
+                    ]
+                  },
+                  {
+                    "joinaggregate": [
+                      {
+                        "op": "sum",
+                        "field": "__pieLabelValue",
+                        "as": "__pieLabelTotal"
+                      }
+                    ]
+                  },
+                  {
+                    "calculate": "datum[\"__pieLabelValue\"] / datum[\"__pieLabelTotal\"]",
+                    "as": "__percent"
+                  },
+                  {
+                    "calculate": "(datum[\"__pieLabelStart\"] + datum[\"__pieLabelEnd\"]) / 2 / datum[\"__pieLabelTotal\"] * 2 * PI",
+                    "as": "__pieLabelMidAngle"
+                  },
+                  {
+                    "calculate": "min(width, height) / 2",
+                    "as": "__pieLabelBaseRadius"
+                  },
+                  {
+                    "calculate": "width / 2 + datum[\"__pieLabelBaseRadius\"] * 1 * sin(datum[\"__pieLabelMidAngle\"])",
+                    "as": "__pieLabelX1"
+                  },
+                  {
+                    "calculate": "height / 2 - datum[\"__pieLabelBaseRadius\"] * 1 * cos(datum[\"__pieLabelMidAngle\"])",
+                    "as": "__pieLabelY1"
+                  },
+                  {
+                    "calculate": "width / 2 + datum[\"__pieLabelBaseRadius\"] * 1.18 * sin(datum[\"__pieLabelMidAngle\"])",
+                    "as": "__pieLabelX2"
+                  },
+                  {
+                    "calculate": "height / 2 - datum[\"__pieLabelBaseRadius\"] * 1.18 * cos(datum[\"__pieLabelMidAngle\"])",
+                    "as": "__pieLabelY2"
+                  },
+                  {
+                    "calculate": "width / 2 + datum[\"__pieLabelBaseRadius\"] * 1.0899999999999999 * sin(datum[\"__pieLabelMidAngle\"])",
+                    "as": "__pieLabelRuleX2"
+                  },
+                  {
+                    "calculate": "height / 2 - datum[\"__pieLabelBaseRadius\"] * 1.0899999999999999 * cos(datum[\"__pieLabelMidAngle\"])",
+                    "as": "__pieLabelRuleY2"
+                  }
+                ]
+              },
+              {
+                "mark": {
+                  "type": "text",
+                  "align": "center",
+                  "baseline": "middle",
+                  "clip": false
+                },
+                "encoding": {
+                  "x": {
+                    "field": "__pieLabelX2",
+                    "type": "quantitative",
+                    "scale": null
+                  },
+                  "y": {
+                    "field": "__pieLabelY2",
+                    "type": "quantitative",
+                    "scale": null
+                  },
+                  "text": {
+                    "condition": {
+                      "test": "datum[\"__percent\"] < 0.01",
+                      "value": ""
+                    },
+                    "field": "__pieLabelValue",
+                    "type": "quantitative",
+                    "format": ".3~s"
+                  }
+                },
+                "transform": [
+                  {
+                    "joinaggregate": [
+                      {
+                        "op": "sum",
+                        "as": "__pieCategoryTotal",
+                        "field": "TOTAL_AMOUNT"
+                      }
+                    ],
+                    "groupby": [
+                      "PAYMENT_METHOD"
+                    ]
+                  },
+                  {
+                    "window": [
+                      {
+                        "op": "dense_rank",
+                        "as": "__pieCategoryRank"
+                      }
+                    ],
+                    "sort": [
+                      {
+                        "field": "__pieCategoryTotal",
+                        "order": "descending"
+                      },
+                      {
+                        "field": "PAYMENT_METHOD",
+                        "order": "ascending"
+                      }
+                    ]
+                  },
+                  {
+                    "calculate": "datum.__pieCategoryRank <= 20 ? datum[\"PAYMENT_METHOD\"] : \"Other\"",
+                    "as": "PAYMENT_METHOD"
+                  },
+                  {
+                    "aggregate": [
+                      {
+                        "op": "sum",
+                        "field": "TOTAL_AMOUNT",
+                        "as": "__pieLabelValue"
+                      }
+                    ],
+                    "groupby": [
+                      "PAYMENT_METHOD"
+                    ]
+                  },
+                  {
+                    "stack": "__pieLabelValue",
+                    "groupby": [],
+                    "as": [
+                      "__pieLabelStart",
+                      "__pieLabelEnd"
+                    ],
+                    "sort": [
+                      {
+                        "field": "PAYMENT_METHOD",
+                        "order": "ascending"
+                      }
+                    ]
+                  },
+                  {
+                    "joinaggregate": [
+                      {
+                        "op": "sum",
+                        "field": "__pieLabelValue",
+                        "as": "__pieLabelTotal"
+                      }
+                    ]
+                  },
+                  {
+                    "calculate": "datum[\"__pieLabelValue\"] / datum[\"__pieLabelTotal\"]",
+                    "as": "__percent"
+                  },
+                  {
+                    "calculate": "(datum[\"__pieLabelStart\"] + datum[\"__pieLabelEnd\"]) / 2 / datum[\"__pieLabelTotal\"] * 2 * PI",
+                    "as": "__pieLabelMidAngle"
+                  },
+                  {
+                    "calculate": "min(width, height) / 2",
+                    "as": "__pieLabelBaseRadius"
+                  },
+                  {
+                    "calculate": "width / 2 + datum[\"__pieLabelBaseRadius\"] * 1 * sin(datum[\"__pieLabelMidAngle\"])",
+                    "as": "__pieLabelX1"
+                  },
+                  {
+                    "calculate": "height / 2 - datum[\"__pieLabelBaseRadius\"] * 1 * cos(datum[\"__pieLabelMidAngle\"])",
+                    "as": "__pieLabelY1"
+                  },
+                  {
+                    "calculate": "width / 2 + datum[\"__pieLabelBaseRadius\"] * 1.18 * sin(datum[\"__pieLabelMidAngle\"])",
+                    "as": "__pieLabelX2"
+                  },
+                  {
+                    "calculate": "height / 2 - datum[\"__pieLabelBaseRadius\"] * 1.18 * cos(datum[\"__pieLabelMidAngle\"])",
+                    "as": "__pieLabelY2"
+                  },
+                  {
+                    "calculate": "width / 2 + datum[\"__pieLabelBaseRadius\"] * 1.0899999999999999 * sin(datum[\"__pieLabelMidAngle\"])",
+                    "as": "__pieLabelRuleX2"
+                  },
+                  {
+                    "calculate": "height / 2 - datum[\"__pieLabelBaseRadius\"] * 1.0899999999999999 * cos(datum[\"__pieLabelMidAngle\"])",
+                    "as": "__pieLabelRuleY2"
+                  }
+                ]
+              }
+            ]
+          },
+          "datasources": [
+            "ds-chart-38714a159aa0"
+          ]
+        },
+        {
+          "tile_id": "chart-324d6b38b0c1",
+          "title": "Total Gross Revenue",
+          "type": "chart",
+          "spec": {
+            "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+            "width": 400,
+            "height": 200,
+            "padding": 0,
+            "params": [
+              {
+                "name": "__scorecard_reveal",
+                "value": 1
+              },
+              {
+                "name": "__scorecard_pulse",
+                "value": 0
+              }
+            ],
+            "data": {
+              "name": "values"
+            },
+            "transform": [
+              {
+                "calculate": "(isValid(datum['TOTAL_REVENUE']) && isNumber(datum['TOTAL_REVENUE'])) ? '$' + format(datum['TOTAL_REVENUE'], ',.0f') : 'N/A'",
+                "as": "bigNumberText"
+              },
+              {
+                "calculate": "(isValid(datum['TOTAL_REVENUE']) && isNumber(datum['TOTAL_REVENUE'])) ? '$' + format(datum['TOTAL_REVENUE'], ',.0f') : 'N/A'",
+                "as": "bigNumberFullText"
+              },
+              {
+                "calculate": "'neutral'",
+                "as": "__toneKey"
+              },
+              {
+                "calculate": "!(isValid(datum['TOTAL_REVENUE']) && isNumber(datum['TOTAL_REVENUE'])) ? '#5d6a85' : ('#1e252f')",
+                "as": "__numberColor"
+              },
+              {
+                "calculate": "'neutral'",
+                "as": "__chartKey"
+              },
+              {
+                "calculate": "'#3580f2'",
+                "as": "__lineColor"
+              },
+              {
+                "calculate": "'#3580f2'",
+                "as": "__chartColor"
+              }
+            ],
+            "layer": [
+              {
+                "name": "scorecard_number",
+                "transform": [
+                  {
+                    "window": [
+                      {
+                        "op": "row_number",
+                        "as": "__row"
+                      }
+                    ]
+                  },
+                  {
+                    "filter": "datum.__row == 1"
+                  }
+                ],
+                "mark": {
+                  "type": "text",
+                  "align": "center",
+                  "baseline": "middle",
+                  "fontWeight": 550,
+                  "fontSize": {
+                    "expr": "width >= 140 ? 36 : (width >= 90 ? 24 : 14)"
+                  },
+                  "limit": {
+                    "expr": "width - 8"
+                  },
+                  "color": {
+                    "expr": "datum['__numberColor']"
+                  }
+                },
+                "encoding": {
+                  "x": {
+                    "value": {
+                      "expr": "width / 2"
+                    }
+                  },
+                  "y": {
+                    "value": {
+                      "expr": "(height + 28) / 2"
+                    }
+                  },
+                  "text": {
+                    "field": "bigNumberText"
+                  }
+                }
+              }
+            ],
+            "config": {
+              "view": {
+                "stroke": null
+              },
+              "mark": {
+                "tooltip": false
+              }
+            },
+            "usermeta": {
+              "snowflake": {
+                "chartConfig": {
+                  "dataLabels": {
+                    "enabled": false
+                  },
+                  "format": {
+                    "abbreviateNumbers": true
+                  }
+                },
+                "chartType": "scorecard",
+                "scorecardConfig": {
+                  "currentColumn": "TOTAL_REVENUE",
+                  "labelField": "",
+                  "format": "currency",
+                  "deltaColorMode": "increasesBetter",
+                  "comparisonMode": "manual",
+                  "prevColumn": "",
+                  "seriesField": "",
+                  "seriesBucketField": "",
+                  "seriesValueField": "",
+                  "abbreviate": false
+                },
+                "fullTextMarks": [
+                  {
+                    "mark": "scorecard_number_marks",
+                    "field": "bigNumberFullText"
+                  }
+                ]
+              }
+            },
+            "title": ""
+          },
+          "datasources": [
+            "ds-chart-324d6b38b0c1"
+          ]
+        },
+        {
+          "tile_id": "chart-72180a105ac7",
+          "title": "Total Net Profit",
+          "type": "chart",
+          "spec": {
+            "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+            "width": 400,
+            "height": 200,
+            "padding": 0,
+            "params": [
+              {
+                "name": "__scorecard_reveal",
+                "value": 1
+              },
+              {
+                "name": "__scorecard_pulse",
+                "value": 0
+              }
+            ],
+            "data": {
+              "name": "values"
+            },
+            "transform": [
+              {
+                "calculate": "(isValid(datum['TOTAL_NET_PROFIT']) && isNumber(datum['TOTAL_NET_PROFIT'])) ? format(datum['TOTAL_NET_PROFIT'], ',.0f') : 'N/A'",
+                "as": "bigNumberText"
+              },
+              {
+                "calculate": "(isValid(datum['TOTAL_NET_PROFIT']) && isNumber(datum['TOTAL_NET_PROFIT'])) ? format(datum['TOTAL_NET_PROFIT'], ',.0f') : 'N/A'",
+                "as": "bigNumberFullText"
+              },
+              {
+                "calculate": "'neutral'",
+                "as": "__toneKey"
+              },
+              {
+                "calculate": "!(isValid(datum['TOTAL_NET_PROFIT']) && isNumber(datum['TOTAL_NET_PROFIT'])) ? '#5d6a85' : ('#1e252f')",
+                "as": "__numberColor"
+              },
+              {
+                "calculate": "'neutral'",
+                "as": "__chartKey"
+              },
+              {
+                "calculate": "'#3580f2'",
+                "as": "__lineColor"
+              },
+              {
+                "calculate": "'#3580f2'",
+                "as": "__chartColor"
+              }
+            ],
+            "layer": [
+              {
+                "name": "scorecard_number",
+                "transform": [
+                  {
+                    "window": [
+                      {
+                        "op": "row_number",
+                        "as": "__row"
+                      }
+                    ]
+                  },
+                  {
+                    "filter": "datum.__row == 1"
+                  }
+                ],
+                "mark": {
+                  "type": "text",
+                  "align": "center",
+                  "baseline": "middle",
+                  "fontWeight": 550,
+                  "fontSize": {
+                    "expr": "width >= 140 ? 36 : (width >= 90 ? 24 : 14)"
+                  },
+                  "limit": {
+                    "expr": "width - 8"
+                  },
+                  "color": {
+                    "expr": "datum['__numberColor']"
+                  }
+                },
+                "encoding": {
+                  "x": {
+                    "value": {
+                      "expr": "width / 2"
+                    }
+                  },
+                  "y": {
+                    "value": {
+                      "expr": "(height + 28) / 2"
+                    }
+                  },
+                  "text": {
+                    "field": "bigNumberText"
+                  }
+                }
+              }
+            ],
+            "config": {
+              "view": {
+                "stroke": null
+              },
+              "mark": {
+                "tooltip": false
+              }
+            },
+            "usermeta": {
+              "snowflake": {
+                "chartConfig": {
+                  "dataLabels": {
+                    "enabled": false
+                  },
+                  "format": {
+                    "abbreviateNumbers": true
+                  }
+                },
+                "chartType": "scorecard",
+                "scorecardConfig": {
+                  "currentColumn": "TOTAL_NET_PROFIT",
+                  "labelField": "",
+                  "format": "currency",
+                  "deltaColorMode": "increasesBetter",
+                  "comparisonMode": "manual",
+                  "prevColumn": "",
+                  "seriesField": "",
+                  "seriesBucketField": "",
+                  "seriesValueField": "",
+                  "prefix": "",
+                  "abbreviate": false
+                },
+                "fullTextMarks": [
+                  {
+                    "mark": "scorecard_number_marks",
+                    "field": "bigNumberFullText"
+                  }
+                ]
+              }
+            },
+            "title": ""
+          },
+          "datasources": [
+            "ds-chart-72180a105ac7"
+          ]
+        },
+        {
+          "tile_id": "chart-d76760c3df67",
+          "title": "Overall Profit Margin",
+          "type": "chart",
+          "spec": {
+            "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+            "width": 400,
+            "height": 200,
+            "padding": 0,
+            "params": [
+              {
+                "name": "__scorecard_reveal",
+                "value": 1
+              },
+              {
+                "name": "__scorecard_pulse",
+                "value": 0
+              }
+            ],
+            "data": {
+              "name": "values"
+            },
+            "transform": [
+              {
+                "calculate": "(isValid(datum['PROFIT_MARGIN_PCT']) && isNumber(datum['PROFIT_MARGIN_PCT'])) ? format(datum['PROFIT_MARGIN_PCT'] * 100, ',.2f') + '%' : 'N/A'",
+                "as": "bigNumberText"
+              },
+              {
+                "calculate": "(isValid(datum['PROFIT_MARGIN_PCT']) && isNumber(datum['PROFIT_MARGIN_PCT'])) ? format(datum['PROFIT_MARGIN_PCT'] * 100, ',.2f') + '%' : 'N/A'",
+                "as": "bigNumberFullText"
+              },
+              {
+                "calculate": "'neutral'",
+                "as": "__toneKey"
+              },
+              {
+                "calculate": "!(isValid(datum['PROFIT_MARGIN_PCT']) && isNumber(datum['PROFIT_MARGIN_PCT'])) ? '#5d6a85' : ('#1e252f')",
+                "as": "__numberColor"
+              },
+              {
+                "calculate": "'neutral'",
+                "as": "__chartKey"
+              },
+              {
+                "calculate": "'#3580f2'",
+                "as": "__lineColor"
+              },
+              {
+                "calculate": "'#3580f2'",
+                "as": "__chartColor"
+              }
+            ],
+            "layer": [
+              {
+                "name": "scorecard_number",
+                "transform": [
+                  {
+                    "window": [
+                      {
+                        "op": "row_number",
+                        "as": "__row"
+                      }
+                    ]
+                  },
+                  {
+                    "filter": "datum.__row == 1"
+                  }
+                ],
+                "mark": {
+                  "type": "text",
+                  "align": "center",
+                  "baseline": "middle",
+                  "fontWeight": 550,
+                  "fontSize": {
+                    "expr": "width >= 140 ? 36 : (width >= 90 ? 24 : 14)"
+                  },
+                  "limit": {
+                    "expr": "width - 8"
+                  },
+                  "color": {
+                    "expr": "datum['__numberColor']"
+                  }
+                },
+                "encoding": {
+                  "x": {
+                    "value": {
+                      "expr": "width / 2"
+                    }
+                  },
+                  "y": {
+                    "value": {
+                      "expr": "(height + 28) / 2"
+                    }
+                  },
+                  "text": {
+                    "field": "bigNumberText"
+                  }
+                }
+              }
+            ],
+            "config": {
+              "view": {
+                "stroke": null
+              },
+              "mark": {
+                "tooltip": false
+              }
+            },
+            "usermeta": {
+              "snowflake": {
+                "chartConfig": {
+                  "dataLabels": {
+                    "enabled": false
+                  },
+                  "format": {
+                    "abbreviateNumbers": true
+                  }
+                },
+                "chartType": "scorecard",
+                "scorecardConfig": {
+                  "currentColumn": "PROFIT_MARGIN_PCT",
+                  "labelField": "",
+                  "format": "percent",
+                  "deltaColorMode": "increasesBetter",
+                  "comparisonMode": "manual",
+                  "prevColumn": "",
+                  "seriesField": "",
+                  "seriesBucketField": "",
+                  "seriesValueField": "",
+                  "decimals": 2,
+                  "abbreviate": true
+                },
+                "fullTextMarks": [
+                  {
+                    "mark": "scorecard_number_marks",
+                    "field": "bigNumberFullText"
+                  }
+                ]
+              }
+            },
+            "title": ""
+          },
+          "datasources": [
+            "ds-chart-d76760c3df67"
+          ]
+        },
+        {
+          "tile_id": "chart-486c2d3a0901",
+          "title": "Daily Revenue Trend",
+          "type": "chart",
+          "spec": {
+            "mark": {
+              "type": "line",
+              "point": true
+            },
+            "encoding": {
+              "x": {
+                "scale": {
+                  "type": "utc"
+                },
+                "field": "SALES_DATE",
+                "type": "temporal"
+              },
+              "y": {
+                "field": "DAILY_REVENUE",
+                "type": "quantitative",
+                "axis": {
+                  "labelExpr": "abs(datum.value) >= 1000 ? format(datum.value, '.3~s') : format(datum.value, '')"
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "SALES_DATE"
+                },
+                {
+                  "field": "DAILY_REVENUE"
+                }
+              ]
+            },
+            "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+            "data": {
+              "name": "values"
+            },
+            "title": "",
+            "usermeta": {
+              "snowflake": {
+                "chartConfig": {
+                  "dataLabels": {
+                    "enabled": false
+                  },
+                  "format": {
+                    "abbreviateNumbers": true
+                  },
+                  "lineFill": {
+                    "enabled": true
+                  },
+                  "dataPoints": {
+                    "enabled": true
+                  }
+                },
+                "chartType": "line"
+              }
+            }
+          },
+          "datasources": [
+            "ds-chart-486c2d3a0901"
+          ]
+        },
+        {
+          "tile_id": "chart-70efb1b15f0c",
+          "title": "Top Performing Products by Net Profit",
+          "type": "chart",
+          "spec": {
+            "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+            "data": {
+              "name": "values"
+            },
+            "title": "",
+            "usermeta": {
+              "snowflake": {
+                "chartConfig": {
+                  "dataLabels": {
+                    "enabled": true
+                  },
+                  "format": {
+                    "abbreviateNumbers": true
+                  }
+                },
+                "chartType": "grouped-bar"
+              }
+            },
+            "layer": [
+              {
+                "mark": {
+                  "type": "bar",
+                  "invalid": null
+                },
+                "encoding": {
+                  "x": {
+                    "field": "TOTAL_PROFIT",
+                    "type": "quantitative",
+                    "axis": {
+                      "labelExpr": "abs(datum.value) >= 1000 ? format(datum.value, '.3~s') : format(datum.value, '')"
+                    },
+                    "stack": false
+                  },
+                  "y": {
+                    "field": "PRODUCT_NAME",
+                    "type": "ordinal",
+                    "sort": {
+                      "encoding": "x",
+                      "order": "descending"
+                    }
+                  },
+                  "tooltip": [
+                    {
+                      "field": "TOTAL_PROFIT"
+                    },
+                    {
+                      "field": "PRODUCT_NAME"
+                    }
+                  ],
+                  "yOffset": {}
+                }
+              },
+              {
+                "mark": {
+                  "type": "text",
+                  "dx": 5,
+                  "clip": false,
+                  "align": "left"
+                },
+                "encoding": {
+                  "x": {
+                    "field": "TOTAL_PROFIT",
+                    "type": "quantitative",
+                    "axis": {
+                      "labelExpr": "abs(datum.value) >= 1000 ? format(datum.value, '.3~s') : format(datum.value, '')"
+                    }
+                  },
+                  "y": {
+                    "field": "PRODUCT_NAME",
+                    "type": "ordinal",
+                    "sort": {
+                      "encoding": "x",
+                      "order": "descending"
+                    }
+                  },
+                  "text": {
+                    "field": "TOTAL_PROFIT",
+                    "format": ".3~s"
+                  }
+                }
+              }
+            ]
+          },
+          "datasources": [
+            "ds-chart-70efb1b15f0c"
+          ]
+        }
+      ]
+    }
+  ],
+  "filters": {
+    "Date_Range_Filter": {
+      "label": "Date_Range_Filter",
+      "mode": "range",
+      "valueType": "DATE"
+    }
+  },
+  "layout": {
+    "tab-0": {
+      "meta": {
+        "default": true
+      },
+      "positions": {
+        "chart-34be5e52399c": {
+          "x": 6,
+          "y": 2,
+          "w": 6,
+          "h": 3
+        },
+        "chart-38714a159aa0": {
+          "x": 6,
+          "y": 5,
+          "w": 6,
+          "h": 3
+        },
+        "chart-324d6b38b0c1": {
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "h": 2
+        },
+        "chart-72180a105ac7": {
+          "x": 4,
+          "y": 0,
+          "w": 4,
+          "h": 2
+        },
+        "chart-d76760c3df67": {
+          "x": 8,
+          "y": 0,
+          "w": 4,
+          "h": 2
+        },
+        "chart-486c2d3a0901": {
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "h": 3
+        },
+        "chart-70efb1b15f0c": {
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "h": 3
+        }
+      }
+    }
+  },
+  "datasources": {
+    "ds-chart-34be5e52399c": {
+      "type": "sql",
+      "sql": "SELECT \n    c.city,\n    SUM(f.total_revenue) AS revenue,\n    SUM(f.net_profit) AS profit\nFROM FINTECH_DWH.GOLD.FACT_SALES f\nJOIN FINTECH_DWH.GOLD.DIM_CUSTOMERS c ON f.customer_id = c.customer_id\nGROUP BY c.city\nORDER BY revenue DESC;\n",
+      "filter_bindings": [],
+      "columns": [
+        {
+          "name": "CITY",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "REVENUE",
+          "type": "NUMBER"
+        },
+        {
+          "name": "PROFIT",
+          "type": "NUMBER"
+        }
+      ]
+    },
+    "ds-chart-38714a159aa0": {
+      "type": "sql",
+      "sql": "SELECT \n    payment_method, \n    SUM(total_revenue) AS total_amount\nFROM FINTECH_DWH.GOLD.FACT_SALES\nGROUP BY payment_method\nORDER BY total_amount DESC;\n",
+      "filter_bindings": [],
+      "columns": [
+        {
+          "name": "PAYMENT_METHOD",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "TOTAL_AMOUNT",
+          "type": "NUMBER"
+        }
+      ]
+    },
+    "ds-chart-324d6b38b0c1": {
+      "type": "sql",
+      "sql": "SELECT SUM(total_revenue) AS Total_Revenue FROM FINTECH_DWH.GOLD.FACT_SALES;\n",
+      "filter_bindings": [],
+      "columns": [
+        {
+          "name": "TOTAL_REVENUE",
+          "type": "NUMBER"
+        }
+      ]
+    },
+    "ds-chart-72180a105ac7": {
+      "type": "sql",
+      "sql": "SELECT SUM(net_profit) AS Total_Net_Profit FROM FINTECH_DWH.GOLD.FACT_SALES;\n",
+      "filter_bindings": [],
+      "columns": [
+        {
+          "name": "TOTAL_NET_PROFIT",
+          "type": "NUMBER"
+        }
+      ]
+    },
+    "ds-chart-d76760c3df67": {
+      "type": "sql",
+      "sql": "SELECT ROUND(SUM(net_profit) / SUM(total_revenue), 3) AS Profit_Margin_Pct \nFROM FINTECH_DWH.GOLD.FACT_SALES;\n",
+      "filter_bindings": [],
+      "columns": [
+        {
+          "name": "PROFIT_MARGIN_PCT",
+          "type": "NUMBER"
+        }
+      ]
+    },
+    "ds-chart-486c2d3a0901": {
+      "type": "sql",
+      "sql": "SELECT \n    sales_date, \n    SUM(total_revenue) AS daily_revenue\nFROM FINTECH_DWH.GOLD.FACT_SALES s\nGROUP BY sales_date\nORDER BY sales_date;\n",
+      "filter_bindings": []
+    },
+    "ds-chart-70efb1b15f0c": {
+      "type": "sql",
+      "sql": "SELECT \n    p.product_name,\n    p.category,\n    SUM(f.quantity) AS units_sold,\n    SUM(f.net_profit) AS total_profit\nFROM FINTECH_DWH.GOLD.FACT_SALES f\nJOIN FINTECH_DWH.GOLD.DIM_PRODUCTS p ON f.product_id = p.product_id\nGROUP BY p.product_name, p.category\nORDER BY total_profit DESC;\n",
+      "filter_bindings": [],
+      "columns": [
+        {
+          "name": "PRODUCT_NAME",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "CATEGORY",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "UNITS_SOLD",
+          "type": "NUMBER"
+        },
+        {
+          "name": "TOTAL_PROFIT",
+          "type": "NUMBER"
+        }
+      ]
+    }
+  },
+  "siArtifactId": "6da4367e-2c06-44b9-a345-34e58655224c",
+  "siArtifactIdempotencyKey": "e955a33a-e5cb-4f8a-8b80-1b34b28256d8"
+}
